@@ -15,6 +15,8 @@ public class Board {
         {-20, -50, -2, -2, -2, -2, -50, -20},
         {100, -20, 10,  5,  5, 10, -20, 100}
     };
+    private Coordinate lastMove;
+    private ArrayList<Coordinate> lastFlipped = new ArrayList<>();
 
     Board(){
         board = new int[8][8];
@@ -38,6 +40,30 @@ public class Board {
         this.currentPlayer = other.currentPlayer;
         this.whiteScore = other.whiteScore;
         this.blackScore = other.blackScore;
+    }
+    
+    /**gets the last move on the board
+     * @param example b.getLastMove()
+     * @return the last move on the board
+    */
+    public Coordinate getLastMove(){
+        return lastMove;
+    }
+    
+    /**gets the list of all pieces that were flipped because of the last move
+     * @param example b.getLastFlipped()
+     * @return the list of all pieces that were flipped because of the last move
+     */
+    public ArrayList<Coordinate> getLastFlipped(){
+        return lastFlipped;
+    }
+
+    /**Clears the last move info of the board
+     * @param example b.clearLatMoveInfo()
+     */
+    public void clearLastMoveInfo(){
+        lastMove = null;
+        lastFlipped.clear();
     }
     
     /**gets the current player
@@ -146,9 +172,11 @@ public class Board {
      * @param player the player to move for
      */
     public void move(Coordinate c, int player) throws IllegalArgumentException{
+        clearLastMoveInfo();
         if(!isValidMove(c, player)){
            throw new IllegalArgumentException("Invalid move, please choose another move");
         }
+        lastMove = c;
         board[c.getRow()][c.getCol()] = player;
         if(player == 1){
             blackScore++;
@@ -168,10 +196,12 @@ public class Board {
                 int color = board[x][y];
                 if(color == -player){
                     toFlip.add(new Coordinate(x, y));
+                    
                 }
                 else if(color == player){
                     for(Coordinate c2: toFlip){
                         board[c2.getRow()][c2.getCol()] = player;
+                        lastFlipped.add(new Coordinate(c2.getRow(), c2.getCol()));
                         if(player == 1){
                             blackScore++;
                             whiteScore--;

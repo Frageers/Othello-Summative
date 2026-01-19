@@ -43,7 +43,6 @@ class AI {
      * @return the evaluation for a move
      */
     int minimax(Board b, int depth, boolean isAIturn, int alpha, int beta){
-        System.out.println("Entered depth at" + depth);
         if(depth == 0){
             return b.evaluateBoard(AIColor);
         }

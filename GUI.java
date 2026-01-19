@@ -60,6 +60,16 @@ class GUI extends JFrame{
     public static void main(String[] args){
         GUI gui = new GUI(true);
         gui.getGrid().performActionTest("TestOne.txt");
+
+        /*
+        GUI gui2 = new GUI(true);
+        gui2.getGrid().performActionTest("TestThree.txt");
+        */
+
+        /*
+        GUI gui3 = new GUI(true);
+        gui2.getGrid().performActionTest("game.txt");
+        */
     }
 }
 
@@ -134,7 +144,18 @@ class Grid extends JPanel{
     // for each player use isValidMove to get list of moves and loop thorough to replace them with empty circles
 
     public void updateDisplay(){
-
+        for(int row = 0; row < 8; row++){
+            for (int col = 0; col < 8; col++){
+                grid[row][col].setBackground(new Color(0, 140, 0));
+            }
+        }
+        Coordinate lastMove = board.getLastMove();
+        if(lastMove != null){
+            grid[lastMove.getRow()][lastMove.getCol()].setBackground(new Color(230, 200, 60));
+        }
+        for(Coordinate c: board.getLastFlipped()){
+            grid[c.getRow()][c.getCol()].setBackground(new Color(200, 100, 80));
+        }
         
         for(int i = 0; i < 8; i++){
             for(int j = 0; j < 8; j++){
@@ -171,9 +192,11 @@ class Grid extends JPanel{
         Coordinate coordinate = new Coordinate(i, j);
         
         try {
+            board.clearLastMoveInfo();
             board.move(coordinate, currentPlayer);
             updateScoreDisplay();  
             updateDisplay();
+            
             
             currentPlayer = currentPlayer * -1; 
 
@@ -206,6 +229,7 @@ class Grid extends JPanel{
 
                     Coordinate aiMove = ai.getBestMove(board);
                     if(aiMove != null){
+                        board.clearLastMoveInfo();
                         board.move(aiMove, currentPlayer);
                         updateScoreDisplay();
                         
